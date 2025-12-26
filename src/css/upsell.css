@@ -1,0 +1,191 @@
+.modal-upsell {
+  max-width: 500px;
+  max-height: 90vh;
+  overflow-y: auto;
+  padding: 20px;
+  text-align: center;
+}
+
+.modal-upsell-title {
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--primary);
+  margin-bottom: 8px;
+}
+
+.modal-upsell-badge {
+  display: inline-block;
+  padding: 6px 16px;
+  background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+  color: white;
+  border-radius: 100px;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 12px;
+}
+
+.modal-upsell-image {
+  width: 100%;
+  max-width: 300px;
+  margin: 0 auto 12px;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  box-shadow: var(--shadow-md);
+}
+
+.modal-upsell-image img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.modal-upsell-main-title {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--primary);
+  text-align: center;
+  line-height: 1.3;
+  margin-bottom: 10px;
+}
+
+.modal-upsell-description {
+  font-size: 14px;
+  line-height: 1.4;
+  color: var(--text-main);
+  text-align: center;
+  margin-bottom: 6px;
+}
+
+.modal-upsell-description strong {
+  color: var(--success);
+  font-weight: 700;
+}
+
+.modal-upsell-diff {
+  color: var(--success);
+}
+
+.modal-upsell-current {
+  text-decoration: line-through;
+  color: var(--text-muted);
+}
+
+.modal-upsell-upgrade {
+  color: var(--success);
+}
+
+.modal-upsell-subtitle {
+  text-align: center;
+  font-size: 13px;
+  font-style: italic;
+  color: var(--text-muted);
+  margin-bottom: 12px;
+}
+
+.modal-upsell-benefits {
+  background-color: var(--bg-page);
+  border: 2px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 14px;
+  margin-bottom: 14px;
+  text-align: left;
+}
+
+.modal-upsell-benefits-title {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--primary);
+  margin-bottom: 10px;
+  text-align: center;
+}
+
+.modal-upsell-benefits-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 10px;
+}
+
+.modal-upsell-benefits-list li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+  line-height: 1.4;
+  color: var(--text-main);
+}
+
+.modal-upsell-benefits-list li svg {
+  flex-shrink: 0;
+  stroke: var(--success);
+  width: 18px;
+  height: 18px;
+}
+
+.btn-upsell-accept {
+  width: 100%;
+  padding: 14px 24px;
+  background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+  color: white;
+  border: none;
+  border-radius: var(--radius-md);
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  box-shadow: 0 4px 14px rgba(16, 185, 129, 0.3);
+  margin-bottom: 8px;
+}
+
+.btn-upsell-accept:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(16, 185, 129, 0.4);
+}
+
+.btn-upsell-accept:active {
+  transform: translateY(0);
+}
+
+.btn-upsell-decline {
+  width: 100%;
+  padding: 10px 24px;
+  background: transparent;
+  color: var(--text-muted);
+  border: none;
+  border-radius: var(--radius-md);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  text-decoration: underline;
+}
+
+.btn-upsell-decline:hover {
+  color: var(--text-main);
+}
+
+@media (max-width: 640px) {
+  .modal-upsell {
+    padding: 16px;
+  }
+
+  .modal-upsell-title {
+    font-size: 20px;
+  }
+
+  .modal-upsell-main-title {
+    font-size: 15px;
+  }
+
+  .modal-upsell-description {
+    font-size: 13px;
+  }
+
+  .btn-upsell-accept {
+    font-size: 15px;
+    padding: 12px 20px;
+  }
+}

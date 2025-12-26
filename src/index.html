@@ -1,0 +1,934 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Apoie nossa campanha de arrecadação. Cada contribuição faz a diferença.">
+  <title>Campanha de Apoio - Faça sua Doação</title>
+  <link rel="icon" type="image/png" href="/favicon.png">
+</head>
+<body>
+  <div id="campaign-header" class="campaign-header">
+    <div class="campaign-header-content">
+      <div class="campaign-timer">
+        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="2"/>
+          <path d="M12 6V12L16 14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+        <span>Termina em:</span>
+        <span id="countdown-timer" class="countdown-timer">07h : 19m : 27s</span>
+      </div>
+    </div>
+  </div>
+  <div id="app">
+    <section class="hero-wrapper">
+      <div class="hero-content">
+        <div class="hero-header">
+          <p class="hero-kicker">Doe agora e receba seu Kit Patriota completo em casa!</p>
+          <h1 class="hero-title">Defenda o Brasil</h1>
+          <p class="hero-subtitle">Mais de 15 mil patriotas estão fazendo a diferença na defesa da liberdade</p>
+          <div class="hero-badge">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M9 12L11 14L15 10M21 12C21 16.9706 16.9706 21 12 21C7.02944 21 3 16.9706 3 12C3 7.02944 7.02944 3 12 3C16.9706 3 21 7.02944 21 12Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <span>Movimento 100% transparente</span>
+          </div>
+        </div>
+
+        <div class="hero-video-container">
+          <video
+            id="hero-video"
+            class="hero-video"
+            autoplay
+            muted
+            playsinline
+            loop
+            poster="/images/video-poster.svg"
+          >
+            <source src="/vsl.mp4" type="video/mp4">
+            Seu navegador não suporta vídeos HTML5.
+          </video>
+
+          <div class="sound-btn-wrapper">
+            <button id="sound-btn" class="btn btn-sound">
+              <div class="sound-btn-title">Seu vídeo já começou!</div>
+              <div class="sound-btn-icon">
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M11 5L6 9H2V15H6L11 19V5Z" fill="currentColor" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                  <line x1="18" y1="6" x2="22" y2="10" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                  <line x1="22" y1="6" x2="18" y2="10" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+              </div>
+              <div class="sound-btn-text">Clique para ativar o som</div>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <main class="container">
+
+      <section class="section donation-section">
+        <h2 class="donation-title">Escolha Seu Valor de Apoio</h2>
+        <p class="donation-subtitle">
+          A partir de <strong>R$ 30</strong> você recebe o Kit Patriota completo + Frete Grátis
+        </p>
+
+        <div class="donation-grid" id="donation-grid">
+          <button class="donation-card" data-value="20">
+            <div class="donation-value">R$ 20</div>
+          </button>
+
+          <button class="donation-card" data-value="25">
+            <div class="donation-value">R$ 25</div>
+          </button>
+
+          <button class="donation-card donation-card-best" data-value="30">
+            <div class="donation-badge">⭐ MELHOR</div>
+            <div class="donation-value">R$ 30</div>
+            <div class="donation-kit-badge">💚 KIT GRÁTIS</div>
+          </button>
+
+          <button class="donation-card" data-value="40">
+            <div class="donation-value">R$ 40</div>
+            <div class="donation-kit-badge">💚 KIT GRÁTIS</div>
+          </button>
+
+          <button class="donation-card donation-card-featured" data-value="60">
+            <div class="donation-value">R$ 60</div>
+            <div class="donation-kit-badge">💚 KIT GRÁTIS</div>
+          </button>
+
+          <button class="donation-card" data-value="100">
+            <div class="donation-value">R$ 100</div>
+            <div class="donation-kit-badge">💚 KIT GRÁTIS</div>
+          </button>
+
+          <button class="donation-card" data-value="150">
+            <div class="donation-value">R$ 150</div>
+            <div class="donation-kit-badge">💚 KIT GRÁTIS</div>
+          </button>
+
+          <button class="donation-card" data-value="250">
+            <div class="donation-value">R$ 250</div>
+            <div class="donation-kit-badge">💚 KIT GRÁTIS</div>
+          </button>
+
+          <button class="donation-card" data-value="500">
+            <div class="donation-value">R$ 500</div>
+            <div class="donation-kit-badge">💚 KIT GRÁTIS</div>
+          </button>
+        </div>
+
+        <div class="upgrade-message hidden" id="upgrade-message">
+          <div class="upgrade-message-content">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z" fill="currentColor"/>
+            </svg>
+            <span id="upgrade-message-text">Faltam apenas R$ 10 para você ganhar o Kit Patriota completo!</span>
+          </div>
+          <button class="upgrade-btn" id="upgrade-btn">Aumentar para R$ 30</button>
+        </div>
+
+        <button class="btn-donate" id="btn-donate" disabled>
+          SELECIONE UM VALOR
+        </button>
+
+        <div class="trust-badges">
+          <div class="trust-item">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M9 12l2 2 4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <span>Pagamento 100% seguro</span>
+          </div>
+          <div class="trust-item">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              <polyline points="9 22 9 12 15 12 15 22" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <span>Receba em casa</span>
+          </div>
+          <div class="trust-item">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              <polyline points="14 2 14 8 20 8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              <line x1="16" y1="13" x2="8" y2="13" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              <line x1="16" y1="17" x2="8" y2="17" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              <polyline points="10 9 9 9 8 9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <span>Certificado digital incluso</span>
+          </div>
+        </div>
+
+        <button class="btn-transparency">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="2"/>
+            <path d="M12 16v-4M12 8h.01" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          Ver Transparência dos Recursos
+        </button>
+      </section>
+
+      <section class="section kit-offer-section">
+        <div class="kit-offer-card">
+          <div class="kit-offer-icon">
+            <svg width="64" height="64" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M20 12v10H4V12M2 7h20v5H2zM12 22V7M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7zM12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <h3 class="kit-offer-title">KIT PATRIOTA GRÁTIS</h3>
+          <div class="kit-offer-divider"></div>
+          <p class="kit-offer-text">Em doações acima de <strong>R$ 30</strong> + Frete Grátis</p>
+          <div class="kit-offer-badge">OFERTA LIMITADA</div>
+        </div>
+      </section>
+
+      <section class="section kit-details-section">
+        <div class="section-badge">O QUE VOCÊ RECEBE</div>
+        <h2 class="section-title">Kit Patriota Completo</h2>
+        <p class="kit-details-subtitle">
+          Demonstre seu apoio com orgulho! O Kit Patriota Completo inclui itens exclusivos de alta qualidade.
+        </p>
+
+        <div class="kit-details-content">
+          <div class="kit-details-image">
+            <img src="/images/files_6887358-1766613494700-unnamed_(1).jpg" alt="Kit Patriota Completo" />
+          </div>
+
+          <div class="kit-details-list">
+            <h3 class="kit-details-list-title">Itens inclusos:</h3>
+            <ul class="kit-items">
+              <li class="kit-item">
+                <h4 class="kit-item-title">Boné Trucker Premium</h4>
+                <p class="kit-item-description">Boné azul marinho com estampa "TODOS POR BOLSONARO 2026" e bandeira do Brasil</p>
+              </li>
+
+              <li class="kit-item">
+                <h4 class="kit-item-title">Camiseta 100% Algodão</h4>
+                <p class="kit-item-description">Camiseta preta de alta qualidade com estampa "TODOS POR BOLSONARO 2026" em destaque</p>
+              </li>
+
+              <li class="kit-item">
+                <h4 class="kit-item-title">Caneca Especial</h4>
+                <p class="kit-item-description">Caneca personalizada com arte exclusiva e alça colorida</p>
+              </li>
+
+              <li class="kit-item">
+                <h4 class="kit-item-title">Chinelo Patriota</h4>
+                <p class="kit-item-description">Chinelo patriota para você começar o ano de 2026 com PÉ DIREITO!</p>
+              </li>
+            </ul>
+
+            <div class="kit-details-highlight">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                <polyline points="9 22 9 12 15 12 15 22" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              <span><strong>Frete Grátis</strong> para todo o Brasil em doações acima de R$ 30</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section comparison-section">
+        <div class="section-badge">ESCOLHA SEU NÍVEL DE APOIO</div>
+        <h2 class="section-title">Compare os Benefícios</h2>
+
+        <div class="comparison-grid">
+          <div class="comparison-card">
+            <h3 class="comparison-tier">Apoiador</h3>
+            <div class="comparison-price">R$ 20</div>
+            <ul class="comparison-features">
+              <li class="feature-included">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M20 6L9 17l-5-5"/>
+                </svg>
+                Certificado digital
+              </li>
+              <li class="feature-excluded">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M18 6L6 18M6 6l12 12"/>
+                </svg>
+                Kit Patriota completo
+              </li>
+              <li class="feature-excluded">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M18 6L6 18M6 6l12 12"/>
+                </svg>
+                Frete grátis
+              </li>
+              <li class="feature-excluded">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M18 6L6 18M6 6l12 12"/>
+                </svg>
+                Adesivos patrióticos
+              </li>
+            </ul>
+            <button class="comparison-btn" data-value="20">SELECIONAR</button>
+          </div>
+
+          <div class="comparison-card">
+            <h3 class="comparison-tier">Patriota</h3>
+            <div class="comparison-price">R$ 25</div>
+            <ul class="comparison-features">
+              <li class="feature-included">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M20 6L9 17l-5-5"/>
+                </svg>
+                Certificado digital
+              </li>
+              <li class="feature-included">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M20 6L9 17l-5-5"/>
+                </svg>
+                Adesivos patrióticos
+              </li>
+              <li class="feature-excluded">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M18 6L6 18M6 6l12 12"/>
+                </svg>
+                Kit Patriota completo
+              </li>
+              <li class="feature-excluded">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M18 6L6 18M6 6l12 12"/>
+                </svg>
+                Frete grátis
+              </li>
+            </ul>
+            <button class="comparison-btn" data-value="25">SELECIONAR</button>
+          </div>
+
+          <div class="comparison-card comparison-card-featured">
+            <div class="comparison-featured-badge">⭐ MAIS VANTAJOSO</div>
+            <h3 class="comparison-tier">Defensor</h3>
+            <div class="comparison-price">R$ 30</div>
+            <ul class="comparison-features">
+              <li class="feature-included">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M20 6L9 17l-5-5"/>
+                </svg>
+                Certificado digital
+              </li>
+              <li class="feature-included feature-highlight">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M20 6L9 17l-5-5"/>
+                </svg>
+                Kit Patriota completo 💚
+              </li>
+              <li class="feature-included feature-highlight">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M20 6L9 17l-5-5"/>
+                </svg>
+                Frete grátis 💚
+              </li>
+              <li class="feature-included">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M20 6L9 17l-5-5"/>
+                </svg>
+                Adesivos patrióticos
+              </li>
+            </ul>
+            <button class="comparison-btn comparison-btn-featured" data-value="30">ESCOLHER ESTE</button>
+          </div>
+
+          <div class="comparison-card">
+            <h3 class="comparison-tier">Guardião</h3>
+            <div class="comparison-price">R$ 40</div>
+            <ul class="comparison-features">
+              <li class="feature-included">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M20 6L9 17l-5-5"/>
+                </svg>
+                Certificado digital
+              </li>
+              <li class="feature-included">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M20 6L9 17l-5-5"/>
+                </svg>
+                Kit Patriota completo
+              </li>
+              <li class="feature-included">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M20 6L9 17l-5-5"/>
+                </svg>
+                Garrafa térmica Brasil 💚
+              </li>
+              <li class="feature-included">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M20 6L9 17l-5-5"/>
+                </svg>
+                Frete grátis + Adesivos
+              </li>
+            </ul>
+            <button class="comparison-btn" data-value="40">SELECIONAR</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="section faq">
+        <h2 class="faq-title">Perguntas frequentes</h2>
+
+        <div class="accordion">
+          <div class="accordion-item">
+            <button class="accordion-header" aria-expanded="false">
+              <span>Para onde vai minha doação?</span>
+              <span class="accordion-icon">▼</span>
+            </button>
+            <div class="accordion-content hidden">
+              Todas as doações são destinadas exclusivamente para os objetivos da campanha, com total transparência na aplicação dos recursos arrecadados.
+            </div>
+          </div>
+
+          <div class="accordion-item">
+            <button class="accordion-header" aria-expanded="false">
+              <span>Por que meu apoio é importante?</span>
+              <span class="accordion-icon">▼</span>
+            </button>
+            <div class="accordion-content hidden">
+              Cada contribuição, independente do valor, fortalece nossa causa e nos aproxima do objetivo. Juntos, podemos fazer a diferença.
+            </div>
+          </div>
+
+          <div class="accordion-item">
+            <button class="accordion-header" aria-expanded="false">
+              <span>A arrecadação é legal?</span>
+              <span class="accordion-icon">▼</span>
+            </button>
+            <div class="accordion-content hidden">
+              Sim, esta campanha segue todas as normas legais aplicáveis e está devidamente registrada. Você receberá comprovante de sua contribuição.
+            </div>
+          </div>
+
+          <div class="accordion-item">
+            <button class="accordion-header" aria-expanded="false">
+              <span>Quem apoia esta campanha?</span>
+              <span class="accordion-icon">▼</span>
+            </button>
+            <div class="accordion-content hidden">
+              Nossa campanha é apoiada por milhares de pessoas que acreditam na causa e querem contribuir para um futuro melhor.
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div id="modal-upsell" class="modal-overlay hidden">
+    <div class="modal-content modal-upsell">
+      <button class="modal-close" id="modal-upsell-close">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M18 6L6 18M6 6l12 12" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </button>
+
+      <h2 class="modal-upsell-title">Oferta Especial</h2>
+      <div class="modal-upsell-badge">🎁 OFERTA LIMITADA</div>
+
+      <div class="modal-upsell-image">
+        <img src="/images/image copy.png" alt="Kit Patriota" />
+      </div>
+
+      <h3 class="modal-upsell-main-title">
+        Você está a um passo de multiplicar sua ajuda ao Brasil! 🇧🇷
+      </h3>
+
+      <p class="modal-upsell-description">
+        Com apenas <strong class="modal-upsell-diff">R$ 10,00</strong> a mais
+        (de <span class="modal-upsell-current">R$ 30,00</span> para
+        <strong class="modal-upsell-upgrade">R$ 40,00</strong>), você ajuda mais
+        uma família e recebe <strong>+1 Kit</strong> para presentear.
+      </p>
+
+      <p class="modal-upsell-subtitle">Um pequeno gesto que muda o Brasil 💚💛</p>
+
+      <div class="modal-upsell-benefits">
+        <div class="modal-upsell-benefits-title">
+          Benefícios do upgrade:
+        </div>
+        <ul class="modal-upsell-benefits-list">
+          <li>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M20 6L9 17l-5-5" stroke="currentColor" stroke-width="2" fill="none"/>
+            </svg>
+            <span>2 Kits completos (camiseta, boné, acessórios)</span>
+          </li>
+          <li>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M20 6L9 17l-5-5" stroke="currentColor" stroke-width="2" fill="none"/>
+            </svg>
+            <span>Frete grátis para todo Brasil</span>
+          </li>
+          <li>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M20 6L9 17l-5-5" stroke="currentColor" stroke-width="2" fill="none"/>
+            </svg>
+            <span>Impacto 2x maior na causa</span>
+          </li>
+          <li>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M20 6L9 17l-5-5" stroke="currentColor" stroke-width="2" fill="none"/>
+            </svg>
+            <span>Presenteie alguém especial com fé e devoção</span>
+          </li>
+        </ul>
+      </div>
+
+      <button class="btn-upsell-accept" id="btn-upsell-accept">
+        Sim, quero continuar por <span id="btn-upsell-value">R$ 40,00</span>
+      </button>
+
+      <button class="btn-upsell-decline" id="btn-upsell-decline">
+        Seguir com <span id="btn-upsell-original">R$ 30,00</span>
+      </button>
+    </div>
+  </div>
+
+  <div id="modal-loading" class="modal-overlay fullscreen hidden">
+    <div class="modal-content modal-loading">
+      <div class="spinner"></div>
+      <div class="modal-loading-text">Gerando código PIX...</div>
+    </div>
+  </div>
+
+  <div id="modal-pix" class="modal-overlay fullscreen hidden">
+    <div class="modal-content modal-pix">
+      <button class="modal-close" id="modal-pix-close">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M18 6L6 18M6 6l18 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </button>
+
+      <h2 class="modal-title">Escaneie o QR Code</h2>
+      <p class="modal-subtitle">Use o app do seu banco para fazer o pagamento</p>
+
+      <div class="modal-qrcode" id="modal-qrcode">
+        <img id="modal-pix-qr" src="" alt="QR Code PIX" style="width: 280px; height: 280px; border-radius: 8px;">
+      </div>
+
+      <p class="modal-pix-instructions">
+        Ou copie o código PIX abaixo e cole no app do seu banco:
+      </p>
+
+      <div class="modal-pix-code">
+        <code id="modal-pix-code-text">00020126580014BR.GOV.BCB.PIX0136a629532e-7693-4846-852d-1bbff6b2f8cd520400005303986540510.005802BR5913Fulano de Tal6008BRASILIA62070503***63041D3D</code>
+      </div>
+
+      <div class="modal-pix-timer">
+        <div class="modal-pix-timer-label">Tempo restante</div>
+        <div class="modal-pix-timer-value" id="modal-pix-timer">15:00</div>
+      </div>
+
+      <button class="btn-copy" id="btn-copy-pix">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="9" y="9" width="13" height="13" rx="2" ry="2" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        Copiar código PIX
+      </button>
+
+      <p class="modal-pix-waiting">
+        Aguardando confirmação do pagamento...
+      </p>
+    </div>
+  </div>
+
+  <div id="modal-success" class="modal-overlay fullscreen hidden">
+    <div class="modal-content modal-success">
+      <div class="modal-success-icon">
+        <svg width="64" height="64" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="2"/>
+          <path d="M9 12l2 2 4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <h2 class="modal-success-title">Pagamento confirmado!</h2>
+      <p class="modal-success-message">
+        Obrigado pelo seu apoio. Sua contribuição faz toda a diferença!
+      </p>
+      <button class="btn-success-close" id="btn-success-close">Fechar</button>
+    </div>
+  </div>
+
+  <div id="checkout-page" class="checkout-page hidden">
+    <div class="checkout-container">
+      <div class="checkout-progress">
+        <div class="progress-step" data-step="1">
+          <div class="progress-circle">1</div>
+          <span>Camiseta</span>
+        </div>
+        <div class="progress-line"></div>
+        <div class="progress-step" data-step="2">
+          <div class="progress-circle">2</div>
+          <span>Entrega</span>
+        </div>
+      </div>
+
+      <div class="checkout-step" data-step="1">
+        <div class="checkout-header">
+          <h2>Personalize seu Kit 💚</h2>
+          <p>Escolha o tamanho da camiseta e personalize seu boné</p>
+        </div>
+
+        <div class="kit-images">
+          <img src="/images/image.png" alt="Boné personalizado" class="kit-preview-img">
+          <img src="/images/image copy.png" alt="Camiseta" class="kit-preview-img">
+        </div>
+
+        <form class="checkout-form" id="form-personalize">
+          <div class="kit-section">
+            <h3 class="kit-section-title">Kit 1</h3>
+
+            <div class="form-group">
+              <label class="form-label">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2z" fill="currentColor" opacity="0.2"/>
+                </svg>
+                Nome no boné 1
+              </label>
+              <input type="text" class="form-input" id="cap-name-1" placeholder="Digite o nome para o boné" maxlength="30" required>
+              <small class="form-hint">Máximo 30 caracteres (<span id="cap-count-1">0</span>/30)</small>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M21 16V8a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                Tamanho da camiseta 1
+              </label>
+              <div class="size-selector">
+                <button type="button" class="size-btn" data-size="P">P</button>
+                <button type="button" class="size-btn" data-size="M">M</button>
+                <button type="button" class="size-btn" data-size="G">G</button>
+                <button type="button" class="size-btn" data-size="GG">GG</button>
+                <button type="button" class="size-btn" data-size="XG">XG</button>
+              </div>
+              <input type="hidden" id="shirt-size-1" required>
+            </div>
+          </div>
+
+          <div class="kit-section">
+            <h3 class="kit-section-title">Kit 2</h3>
+
+            <div class="form-group">
+              <label class="form-label">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2z" fill="currentColor" opacity="0.2"/>
+                </svg>
+                Nome no boné 2
+              </label>
+              <input type="text" class="form-input" id="cap-name-2" placeholder="Digite o nome para o boné" maxlength="30" required>
+              <small class="form-hint">Máximo 30 caracteres (<span id="cap-count-2">0</span>/30)</small>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M21 16V8a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                Tamanho da camiseta 2
+              </label>
+              <div class="size-selector">
+                <button type="button" class="size-btn" data-size="P">P</button>
+                <button type="button" class="size-btn" data-size="M">M</button>
+                <button type="button" class="size-btn" data-size="G">G</button>
+                <button type="button" class="size-btn" data-size="GG">GG</button>
+                <button type="button" class="size-btn" data-size="XG">XG</button>
+              </div>
+              <input type="hidden" id="shirt-size-2" required>
+            </div>
+          </div>
+
+          <p class="form-note">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10z" fill="currentColor" opacity="0.2"/>
+              <path d="M12 16v-4M12 8h.01" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            O nome será gravado com todo carinho no seu boné patriota
+          </p>
+
+          <button type="submit" class="btn-checkout-next">Continuar para Entrega →</button>
+        </form>
+      </div>
+
+      <div class="checkout-step hidden" data-step="2">
+        <div class="checkout-header">
+          <h2>Dados de Entrega 📦</h2>
+          <p>Preencha seu endereço para receber o Kit de Juntos pelo Brasil</p>
+        </div>
+
+        <form class="checkout-form" id="form-delivery">
+          <div class="form-group">
+            <label class="form-label">CEP</label>
+            <input type="text" class="form-input" id="cep" placeholder="00000-000" required>
+            <small class="form-hint">Digite o CEP para preencher automaticamente</small>
+          </div>
+
+          <div class="form-row-address">
+            <div class="form-group">
+              <label class="form-label">Rua</label>
+              <input type="text" class="form-input" id="street" placeholder="Nome da rua" required>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">Número</label>
+              <input type="text" class="form-input" id="number" placeholder="123" required>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">Bairro</label>
+              <input type="text" class="form-input" id="neighborhood" placeholder="Nome do bairro" required>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">Complemento</label>
+              <input type="text" class="form-input" id="complement" placeholder="Apto 101">
+            </div>
+          </div>
+
+          <div class="form-row-city">
+            <div class="form-group">
+              <label class="form-label">Cidade</label>
+              <input type="text" class="form-input" id="city" placeholder="Cidade" required>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">Estado</label>
+              <input type="text" class="form-input" id="state" placeholder="UF" maxlength="2" required>
+            </div>
+          </div>
+
+          <div class="form-divider"></div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">Nome</label>
+              <input type="text" class="form-input" id="first-name" placeholder="Seu nome" required>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">Sobrenome</label>
+              <input type="text" class="form-input" id="last-name" placeholder="Seu sobrenome" required>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">E-mail</label>
+            <input type="email" class="form-input" id="email" placeholder="seu@email.com" required>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">Telefone/WhatsApp</label>
+              <input type="tel" class="form-input" id="phone" placeholder="(21) 99999-9999" required>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">CPF</label>
+              <input type="text" class="form-input" id="cpf" placeholder="000.000.000-00" required>
+            </div>
+          </div>
+
+          <div class="form-divider"></div>
+
+          <div class="extras-section">
+            <h3 class="extras-title">Deseja adicionar extras?</h3>
+            <p class="extras-subtitle">Ofertas exclusivas para você</p>
+
+            <div class="extras-options">
+              <label class="extra-option">
+                <input type="checkbox" name="extra" value="9.90" data-name="Boné Kit Patriota Extra">
+                <div class="extra-content">
+                  <div class="extra-details">
+                    <div class="extra-title">Boné Kit Patriota Extra</div>
+                    <div class="extra-description">Garanta +1 boné personalizado por apenas R$ 9,90!</div>
+                  </div>
+                  <div class="extra-price">+ R$ 9,90</div>
+                </div>
+              </label>
+
+              <label class="extra-option">
+                <input type="checkbox" name="extra" value="8.97" data-name="Frete Rápido">
+                <div class="extra-content">
+                  <div class="extra-details">
+                    <div class="extra-title">Frete Rápido</div>
+                    <div class="extra-description">Frete Express, entrega estimada em 4-7 dias.</div>
+                  </div>
+                  <div class="extra-price">+ R$ 8,97</div>
+                </div>
+              </label>
+
+              <label class="extra-option">
+                <input type="checkbox" name="extra" value="14.90" data-name="Kit Patriota - POR APENAS 14,90">
+                <div class="extra-content">
+                  <div class="extra-details">
+                    <div class="extra-title">Kit Patriota - POR APENAS 14,90</div>
+                    <div class="extra-description">Adicione um Kit Patriota Extra por apenas R$ 14,90!</div>
+                  </div>
+                  <div class="extra-price">+ R$ 14,90</div>
+                </div>
+              </label>
+
+              <label class="extra-option">
+                <input type="checkbox" name="extra" value="5.97" data-name="Garantia de Reenvio e Reembolso 100% Gratuita">
+                <div class="extra-content">
+                  <div class="extra-details">
+                    <div class="extra-title">Garantia de Reenvio e Reembolso 100% Gratuita</div>
+                    <div class="extra-description">Caso ocorra qualquer problema com o envio, reenviamos outro kit sem custo.</div>
+                  </div>
+                  <div class="extra-price">+ R$ 5,97</div>
+                </div>
+              </label>
+            </div>
+          </div>
+
+          <div class="delivery-info">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M1 6V18H13V6H1Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M13 8H17L21 12V18H13V8Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              <circle cx="5.5" cy="18" r="2" stroke="currentColor" stroke-width="2"/>
+              <circle cx="18.5" cy="18" r="2" stroke="currentColor" stroke-width="2"/>
+            </svg>
+            <div>
+              <strong>Prazo de entrega estimado</strong>
+              <p>7 a 10 dias úteis após a confirmação do pagamento</p>
+            </div>
+          </div>
+
+          <div class="form-actions">
+            <button type="button" class="btn-checkout-back">← Voltar</button>
+            <button type="submit" class="btn-checkout-final">Finalizar Doação - <span id="final-amount">R$ 40,00</span></button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <div id="pix-modal" class="modal hidden">
+    <div class="modal-content pix-modal-content">
+      <div id="pix-loading-screen" class="pix-loading-screen">
+        <div class="pix-loading-content">
+          <div class="spinner"></div>
+          <div class="pix-loading-text">Gerando código PIX...</div>
+          <p class="pix-loading-subtitle">Aguarde enquanto preparamos seu pagamento</p>
+        </div>
+      </div>
+
+      <div id="pix-screen" class="pix-screen hidden">
+        <button class="modal-close" id="pix-close">&times;</button>
+
+        <div class="pix-card">
+          <div class="pix-header">
+            <h1 class="pix-title">Escaneie o QR Code</h1>
+            <p class="pix-subtitle">Use o aplicativo do seu banco para realizar o pagamento</p>
+          </div>
+
+          <div class="pix-amount-display">
+            <div class="pix-amount-label">Valor a pagar</div>
+            <div class="pix-amount-value" id="pix-amount">R$ 0,00</div>
+          </div>
+
+          <div class="pix-qr-wrapper">
+            <div class="pix-qr-container">
+              <img id="pix-qr-image" src="" alt="QR Code PIX" class="pix-qr-image">
+            </div>
+          </div>
+
+          <div class="pix-timer-box">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="2"/>
+              <path d="M12 6v6l4 2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+            <div>
+              <div class="pix-timer-label">Tempo restante para pagamento</div>
+              <div class="pix-timer-value" id="pix-timer">15:00</div>
+            </div>
+          </div>
+
+          <div class="pix-divider">
+            <span>ou</span>
+          </div>
+
+          <div class="pix-copy-section">
+            <p class="pix-copy-instructions">Copie o código PIX Copia e Cola:</p>
+
+            <div class="pix-code-box">
+              <code id="pix-code-text" class="pix-code">Carregando...</code>
+            </div>
+
+            <button class="btn-copy-pix" id="btn-copy-pix">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect x="9" y="9" width="13" height="13" rx="2" ry="2" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              Copiar código PIX
+            </button>
+          </div>
+
+          <div class="pix-status-box">
+            <div class="pix-status-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="2"/>
+                <path d="M12 6v6l4 2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <p>Aguardando confirmação do pagamento...</p>
+          </div>
+
+          <div class="pix-security-badge">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M9 12l2 2 4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <span>Pagamento 100% seguro via Genesys</span>
+          </div>
+        </div>
+      </div>
+
+      <div id="pix-success-screen" class="pix-success-screen hidden">
+        <div class="success-card">
+          <div class="success-icon">
+            <svg width="80" height="80" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="2"/>
+              <path d="M9 12l2 2 4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <h1 class="success-title">Pagamento confirmado!</h1>
+          <p class="success-message">
+            Obrigado pelo seu apoio. Sua contribuição faz toda a diferença!
+          </p>
+          <div class="success-info-box">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="2"/>
+              <path d="M12 16v-4M12 8h.01" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <p>Você receberá um e-mail com os detalhes da sua doação e informações sobre a entrega do seu kit.</p>
+          </div>
+          <button class="btn-success-home" id="pix-success-close">Fechar</button>
+        </div>
+      </div>
+
+      <div id="pix-error-screen" class="pix-error-screen hidden">
+        <div class="error-card">
+          <div class="error-icon">
+            <svg width="80" height="80" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="2"/>
+              <path d="M12 8v4M12 16h.01" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <h1 class="error-title">Erro ao gerar PIX</h1>
+          <p class="error-message" id="pix-error-message">
+            Ocorreu um erro ao processar seu pagamento.
+          </p>
+          <button class="btn-error-home" id="pix-error-close">Voltar e tentar novamente</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="./js/main.js"></script>
+</body>
+</html>

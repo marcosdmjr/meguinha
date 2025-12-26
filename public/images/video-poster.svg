@@ -1,0 +1,30 @@
+<svg width="1080" height="1920" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#0f172a;stop-opacity:1" />
+      <stop offset="50%" style="stop-color:#1e293b;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#0f172a;stop-opacity:1" />
+    </linearGradient>
+    <linearGradient id="accentGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#f59e0b;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#fbbf24;stop-opacity:1" />
+    </linearGradient>
+  </defs>
+  <rect width="1080" height="1920" fill="url(#bgGrad)"/>
+  <circle cx="540" cy="720" r="200" fill="url(#accentGrad)" opacity="0.3"/>
+  <circle cx="540" cy="720" r="140" fill="url(#accentGrad)" opacity="0.5"/>
+  <polygon points="490,670 490,770 590,720" fill="#ffffff" opacity="0.9"/>
+  <rect x="140" y="1000" width="800" height="80" fill="url(#accentGrad)" rx="12"/>
+  <rect x="140" y="1100" width="800" height="25" fill="#ffffff" opacity="0.3" rx="12"/>
+  <rect x="140" y="1140" width="600" height="25" fill="#ffffff" opacity="0.2" rx="12"/>
+  <rect x="140" y="1180" width="700" height="25" fill="#ffffff" opacity="0.2" rx="12"/>
+  <text x="540" y="1050" text-anchor="middle" fill="#0f172a" font-family="system-ui, sans-serif" font-size="48" font-weight="700">CAMPANHA</text>
+  <circle cx="340" cy="1450" r="60" fill="#10b981" opacity="0.8"/>
+  <text x="340" y="1465" text-anchor="middle" fill="#ffffff" font-family="system-ui, sans-serif" font-size="40" font-weight="700">♥</text>
+  <circle cx="540" cy="1450" r="60" fill="#f59e0b" opacity="0.8"/>
+  <text x="540" y="1470" text-anchor="middle" fill="#ffffff" font-family="system-ui, sans-serif" font-size="40" font-weight="700">★</text>
+  <circle cx="740" cy="1450" r="60" fill="#3b82f6" opacity="0.8"/>
+  <text x="740" y="1470" text-anchor="middle" fill="#ffffff" font-family="system-ui, sans-serif" font-size="40" font-weight="700">✓</text>
+  <text x="540" y="1650" text-anchor="middle" fill="#9ca3af" font-family="system-ui, sans-serif" font-size="32" font-weight="400">Poster do vídeo (placeholder)</text>
+  <text x="540" y="1700" text-anchor="middle" fill="#6b7280" font-family="system-ui, sans-serif" font-size="28" font-weight="400">Substitua campaign.mp4</text>
+</svg>
